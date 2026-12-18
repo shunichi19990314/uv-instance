@@ -1,0 +1,212 @@
+/*
+ * Self-contained on purpose: COEP: require-corp is set on every response so
+ * that EpoxyTransport gets SharedArrayBuffer. Any third-party asset (Google
+ * Fonts, a CDN, ...) would have to send Cross-Origin-Resource-Policy to load,
+ * so nothing external is referenced here.
+ */
+
+:root {
+	--bg: #0f1117;
+	--fg: #e8e8f0;
+	--muted: rgba(232, 232, 240, 0.55);
+	--accent: #7c5cff;
+	--border: rgba(255, 255, 255, 0.14);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+		sans-serif;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+#uv-landing {
+	width: min(560px, 92vw);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 22px;
+	text-align: center;
+}
+
+.logo-wrapper {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.logo {
+	width: 92px;
+	height: 92px;
+}
+
+h1 {
+	margin: 8px 0 0;
+	font-size: 34px;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+}
+
+.tagline {
+	margin: 0;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+#uv-form {
+	width: 100%;
+	display: flex;
+	gap: 10px;
+}
+
+#uv-address {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 48px;
+	padding: 0 18px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid var(--border);
+	border-radius: 24px;
+	color: var(--fg);
+	font-family: inherit;
+	font-size: 15px;
+	outline: none;
+	transition: border-color 0.15s;
+}
+
+#uv-address:focus {
+	border-color: var(--accent);
+}
+
+#uv-search-engine {
+	flex: 0 0 auto;
+	height: 48px;
+	padding: 0 12px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid var(--border);
+	border-radius: 24px;
+	color: var(--fg);
+	font-family: inherit;
+	font-size: 14px;
+	outline: none;
+	cursor: pointer;
+}
+
+#uv-search-engine option {
+	background: #1b1e28;
+	color: var(--fg);
+}
+
+.messages {
+	min-height: 56px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.status {
+	margin: 0;
+	font-size: 12px;
+	color: var(--muted);
+	text-transform: lowercase;
+}
+
+#uv-error {
+	margin: 0;
+	color: #ff7b7b;
+	white-space: pre-wrap;
+	font-size: 14px;
+}
+
+#uv-error-code {
+	margin: 0;
+	max-width: 100%;
+	overflow-x: auto;
+	color: var(--muted);
+	font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+	font-size: 12px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+#uv-home {
+	display: none;
+	position: fixed;
+	top: 10px;
+	left: 10px;
+	z-index: 2;
+	width: 38px;
+	height: 38px;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--border);
+	border-radius: 50%;
+	background: rgba(15, 17, 23, 0.85);
+	color: var(--fg);
+	font-size: 20px;
+	cursor: pointer;
+	user-select: none;
+}
+
+#uv-home:hover {
+	border-color: var(--accent);
+}
+
+#uv-frame {
+	border: none;
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	background: #fff;
+	z-index: 1;
+}
+
+/* ---- error / 404 page ---- */
+
+.error-wrapper {
+	width: min(620px, 92vw);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	text-align: center;
+}
+
+.error-wrapper p {
+	color: var(--muted);
+	margin: 0;
+}
+
+#uv-register-sw {
+	display: none;
+	padding: 12px 20px;
+	background: var(--accent);
+	border: none;
+	border-radius: 8px;
+	color: #fff;
+	font-family: inherit;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+#uv-register-sw.show {
+	display: inline-block;
+}
+
+#uv-register-sw:active {
+	filter: brightness(0.85);
+}

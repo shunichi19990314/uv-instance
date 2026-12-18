@@ -1,3 +1,32 @@
-<!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>404</title></head>
-<body style="font-family:system-ui"><h1>404 Not Found</h1></body></html>
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Ultraviolet | Error</title>
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="theme-color" content="#0f1117" />
+		<base href="/" />
+		<link
+			rel="icon"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%237c5cff'/%3E%3C/svg%3E"
+		/>
+		<link rel="stylesheet" href="index.css" />
+	</head>
+
+	<body>
+		<div class="error-wrapper">
+			<h1>Ultraviolet | Error</h1>
+			<p>The server could not route your request.</p>
+			<p id="uv-error"></p>
+			<pre id="uv-error-code"></pre>
+			<button id="uv-register-sw" type="button">Register ServiceWorker</button>
+			<p><a href="/" style="color: #7c5cff">Back to home</a></p>
+		</div>
+
+		<script src="uv/uv.bundle.js"></script>
+		<script src="uv/uv.config.js"></script>
+		<script src="register-sw.js"></script>
+		<script src="error.js"></script>
+	</body>
+</html>
